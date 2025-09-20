@@ -191,10 +191,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:rive/rive.dart' hide Image;
+import 'package:talksy/providers/auth_provider.dart';
 import 'package:talksy/screens/auth/sign_up_screen.dart';
 import 'package:talksy/screens/auth/widgets/login_with_apple_button.dart';
 import 'package:talksy/screens/auth/widgets/login_with_google_button.dart';
-import 'package:talksy/screens/tabs_view/home_tab.dart';
 import 'package:talksy/utils/app_textstyle.dart';
 import 'package:talksy/utils/utils.dart';
 import 'package:talksy/widgets/primary_button.dart';
@@ -222,7 +222,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   // Text & focus
   final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
-  final _emailController = TextEditingController(text: 'gulzeb@example.com');
+  final _emailController = TextEditingController(text: 'gulzeb7164@gmail.com');
   final _passwordController = TextEditingController(text: '000000');
 
   // Timers
@@ -322,16 +322,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     try {
       // TODO: call your auth (uncomment when ready)
-      // await ref.read(authProvider.notifier).signinWithEmailAndPassword(
-      //   _emailController.text.trim(),
-      //   _passwordController.text,
-      // );
+      await ref
+          .read(authProvider.notifier)
+          .signinWithEmailAndPassword(
+            _emailController.text.trim(),
+            _passwordController.text,
+          );
 
       _trigSuccess?.fire();
       isLoading.value = true;
       await Future.delayed(const Duration(seconds: 2));
       isLoading.value = false;
-      if (context.mounted) context.pushNamed(HomeTab.routeName);
     } catch (_) {
       _trigFail?.fire();
     }

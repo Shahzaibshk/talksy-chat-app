@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:talksy/models/converters.dart';
+import 'package:talksy/models/converters/converters.dart';
 
 part 'app_user.freezed.dart';
 part 'app_user.g.dart';
@@ -15,6 +15,8 @@ abstract class AppUser with _$AppUser {
     required String email,
     @Default(false) bool isActive,
     @TimestampConverter() Timestamp? createdAt,
+    @TimestampConverter() Timestamp? lastActiveAt,
+    List<String>? tokens,
   }) = _AppUser;
   const AppUser._();
 

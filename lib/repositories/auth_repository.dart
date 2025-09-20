@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:talksy/models/app_user.dart';
+import 'package:talksy/models/app_user/app_user.dart';
 
 import '../providers/core/shared_preferences_provider.dart';
 import '../utils/logging_extensions.dart';

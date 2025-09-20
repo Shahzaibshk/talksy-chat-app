@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:go_router/go_router.dart';
-import 'package:talksy/screens/auth/login_screen.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:talksy/providers/router_provider.dart';
 import 'package:talksy/utils/app_textstyle.dart';
 import 'package:talksy/utils/utils.dart';
 
-class SplashScreen extends HookWidget {
+class SplashScreen extends HookConsumerWidget {
   const SplashScreen({super.key});
 
   static const routeName = 'splash';
   static const String routeLocation = '/$routeName';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     // Animation setup
     final controller = useAnimationController(
       duration: const Duration(seconds: 1),
@@ -28,7 +28,7 @@ class SplashScreen extends HookWidget {
     useEffect(() {
       controller.addStatusListener((status) {
         if (status == AnimationStatus.completed) {
-          context.goNamed(LoginScreen.routeName);
+          ref.read(routerProvider).navigateBasedAuthStatus();
         }
       });
       return null;

@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:talksy/providers/user_provider.dart';
 import 'package:talksy/screens/auth/login_screen.dart';
 import 'package:talksy/utils/app_textstyle.dart';
 import 'package:talksy/utils/utils.dart';
 
-class ProfileTab extends StatelessWidget {
+class ProfileTab extends ConsumerWidget {
   const ProfileTab({super.key});
   static const String routeName = 'profile';
   static const String routeLocation = '/$routeName';
 
   @override
-  Widget build(BuildContext context) {
-    final String userName = "John Doe";
-    final String userEmail = "john.doe@email.com";
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(appUserProvider);
     final String? userImage = null; // Replace with image url if available
 
     return Scaffold(
@@ -26,39 +27,38 @@ class ProfileTab extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         children: [
           Center(
-            child:
-                userImage != null && userImage.isNotEmpty
-                    ? CircleAvatar(
-                      radius: 44,
-                      backgroundImage: NetworkImage(userImage),
-                    )
-                    : CircleAvatar(
-                      radius: 44,
-                      backgroundColor: AppColors.primary.withOpacity(0.15),
-                      child: Text(
-                        userName.trim().isNotEmpty
-                            ? userName
+            child: userImage != null && userImage.isNotEmpty
+                ? CircleAvatar(
+                    radius: 44,
+                    backgroundImage: NetworkImage(userImage),
+                  )
+                : CircleAvatar(
+                    radius: 44,
+                    backgroundColor: AppColors.primary.withOpacity(0.15),
+                    child: Text(
+                      user!.name.trim().isNotEmpty
+                          ? user.name
                                 .trim()
                                 .split(' ')
                                 .map((e) => e.isNotEmpty ? e[0] : '')
                                 .take(2)
                                 .join()
                                 .toUpperCase()
-                            : '',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 28,
-                          color: AppColors.primary,
-                        ),
+                          : '',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 28,
+                        color: AppColors.primary,
                       ),
                     ),
+                  ),
           ),
           const SizedBox(height: 16),
-          Center(child: Text(userName, style: AppTextstyle.lgBold)),
+          Center(child: Text(user!.name, style: AppTextstyle.lgBold)),
           const SizedBox(height: 4),
           Center(
             child: Text(
-              userEmail,
+              user.email,
               style: AppTextstyle.smRegular.copyWith(
                 color: AppColors.lightgrey,
               ),

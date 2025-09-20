@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:talksy/models/app_user.dart';
+import 'package:talksy/models/app_user/app_user.dart';
 
 final appUserProvider = NotifierProvider<AppUserNotifier, AppUser?>(() {
   return AppUserNotifier();

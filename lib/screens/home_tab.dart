@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:talksy/utils/app_colors.dart';
 import 'package:talksy/utils/app_textstyle.dart';
+import 'package:talksy/utils/utils.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
@@ -120,8 +120,7 @@ class HomeTab extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.symmetric(vertical: 8),
         itemCount: chats.length,
-        separatorBuilder:
-            (context, index) => Divider(indent: 80, endIndent: 16, height: 0),
+        separatorBuilder:(context, index) => Divider(indent: 80, endIndent: 16, height: 0),
         itemBuilder: (context, index) {
           final chat = chats[index];
           final String name = chat['name'];
@@ -139,26 +138,25 @@ class HomeTab extends StatelessWidget {
                 color: AppColors.lightgrey,
               ),
             ),
-            trailing:
-                unread > 0
-                    ? Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
+            trailing: unread > 0
+                ? Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Text(
+                      '$unread',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Text(
-                        '$unread',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    )
-                    : null,
+                    ),
+                  )
+                : null,
             onTap: () {},
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
@@ -187,16 +185,15 @@ class _ChatAvatar extends StatelessWidget {
     if (imageUrl != null && imageUrl!.isNotEmpty) {
       return CircleAvatar(radius: 28, backgroundImage: NetworkImage(imageUrl!));
     } else {
-      final initials =
-          name.trim().isNotEmpty
-              ? name
-                  .trim()
-                  .split(' ')
-                  .map((e) => e.isNotEmpty ? e[0] : '')
-                  .take(2)
-                  .join()
-                  .toUpperCase()
-              : '';
+      final initials = name.trim().isNotEmpty
+          ? name
+                .trim()
+                .split(' ')
+                .map((e) => e.isNotEmpty ? e[0] : '')
+                .take(2)
+                .join()
+                .toUpperCase()
+          : '';
       return CircleAvatar(
         radius: 28,
         backgroundColor: AppColors.primary.withOpacity(0.15),

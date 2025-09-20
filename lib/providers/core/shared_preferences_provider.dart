@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:talksy/models/app_user.dart';
+import 'package:talksy/models/app_user/app_user.dart';
 
 import 'theme_provider.dart';
 

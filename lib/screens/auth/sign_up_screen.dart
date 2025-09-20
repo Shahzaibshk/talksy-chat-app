@@ -23,10 +23,9 @@ class SignUpScreen extends HookConsumerWidget {
     final hidePassword = useState<bool>(true);
     final formkey = GlobalObjectKey<FormState>(context);
     final nameController = useTextEditingController();
-    final emailConntroller = useTextEditingController();
-    final passwordController = useTextEditingController();
-    final confirmPasswordController = useTextEditingController();
-
+    final emailConntroller = useTextEditingController(text: '@gmail.com');
+    final passwordController = useTextEditingController(text: '000000');
+    final confirmPasswordController = useTextEditingController(text: '000000');
     // Animation setup
     final controller = useAnimationController(
       duration: const Duration(seconds: 1),
@@ -46,95 +45,90 @@ class SignUpScreen extends HookConsumerWidget {
           key: formkey,
           autovalidateMode: AutovalidateMode.onUnfocus,
           child: SingleChildScrollView(
-            child:
-                Column(
-                  children: [
-                    SlideTransition(
-                      position: offsetAnim,
-                      child: Image.asset(
-                        'assets/images/chat_icon.png',
-                        width: 180,
-                        height: 180,
-                      ),
-                    ),
-                    24.heightBox,
-                    PrimaryTextField(
-                      controller: nameController,
-                      title: 'Name',
-                      hintText: 'Enter your Name',
-                      validator: Validators.emptyValidator,
-                    ),
-                    PrimaryTextField(
-                      controller: emailConntroller,
-                      title: 'Email',
-                      hintText: 'Enter your email',
-                      validator: Validators.emailValidator,
-                    ),
-                    PrimaryTextField(
-                      obscureText: hidePassword.value,
-                      controller: passwordController,
-                      title: 'Password',
-                      hintText: 'Enter your password',
-                      validator: Validators.passwordValidator,
-                    ),
-                    PrimaryTextField(
-                      obscureText: hidePassword.value,
-                      controller: confirmPasswordController,
-                      title: 'Confirm Password',
-                      hintText: 'Confirm your password',
-                      validator:
-                          (value) => Validators.confirmPasswordValidator(
-                            value,
-                            confirmPasswordController.text,
-                          ),
-                    ),
-                    12.heightBox,
-                    PrimaryButton(
-                      onTap: () async {
-                        if (formkey.currentState!.validate() != true) return;
-                        final email = emailConntroller.text.toString();
-                        final password = passwordController.text.toString();
-                        await ref
-                            .read(authProvider.notifier)
-                            .signupWithEmailAndPassword('', email, password);
-                      },
-                      text: 'Log In',
-                    ),
-                    24.heightBox,
-                    RichText(
-                      text: TextSpan(
-                        style: AppTextstyle.smRegular.copyWith(
-                          color: Colors.black,
+            child: Column(
+              children: [
+                SlideTransition(
+                  position: offsetAnim,
+                  child: Image.asset(
+                    'assets/images/chat_icon.png',
+                    width: 180,
+                    height: 180,
+                  ),
+                ),
+                24.heightBox,
+                PrimaryTextField(
+                  controller: nameController,
+                  title: 'Name',
+                  hintText: 'Enter your Name',
+                  validator: Validators.emptyValidator,
+                ),
+                PrimaryTextField(
+                  controller: emailConntroller,
+                  title: 'Email',
+                  hintText: 'Enter your email',
+                  validator: Validators.emailValidator,
+                ),
+                PrimaryTextField(
+                  obscureText: hidePassword.value,
+                  controller: passwordController,
+                  title: 'Password',
+                  hintText: 'Enter your password',
+                  validator: Validators.passwordValidator,
+                ),
+                PrimaryTextField(
+                  obscureText: hidePassword.value,
+                  controller: confirmPasswordController,
+                  title: 'Confirm Password',
+                  hintText: 'Confirm your password',
+                  validator: (value) => Validators.confirmPasswordValidator(
+                    value,
+                    confirmPasswordController.text,
+                  ),
+                ),
+                12.heightBox,
+                PrimaryButton(
+                  onTap: () async {
+                    if (formkey.currentState!.validate() != true) return;
+                    final email = emailConntroller.text.toString();
+                    final password = passwordController.text.toString();
+                    ref
+                        .read(authProvider.notifier)
+                        .signupWithEmailAndPassword('', email, password);
+                  },
+                  text: 'Sign Up',
+                ),
+                24.heightBox,
+                RichText(
+                  text: TextSpan(
+                    style: AppTextstyle.smRegular.copyWith(color: Colors.black),
+                    children: [
+                      TextSpan(text: 'Already have an account? '),
+                      TextSpan(
+                        text: 'Sign In',
+                        style: AppTextstyle.smMedium.copyWith(
+                          color: AppColors.primary,
                         ),
-                        children: [
-                          TextSpan(text: 'Already have an account? '),
-                          TextSpan(
-                            text: 'Sign In',
-                            style: AppTextstyle.smMedium.copyWith(
-                              color: AppColors.primary,
-                            ),
-                            recognizer:
-                                TapGestureRecognizer()
-                                  ..onTap = () {
-                                    context.pushNamed(LoginScreen.routeName);
-                                  },
-                          ),
-                        ],
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            context.pushNamed(LoginScreen.routeName);
+                          },
                       ),
-                    ),
+                    ],
+                  ),
+                ),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Divider(color: context.adaptive12).expand(),
-                        Text('  Or  ', style: AppTextstyle.xsRegular),
-                        Divider(color: context.adaptive12).expand(),
-                      ],
-                    ),
-                    24.heightBox,
-                    LoginWithGoogleButton(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Divider(color: context.adaptive12).expand(),
+                    Text('  Or  ', style: AppTextstyle.xsRegular),
+                    Divider(color: context.adaptive12).expand(),
                   ],
-                ).p16(),
+                ),
+                24.heightBox,
+                LoginWithGoogleButton(),
+              ],
+            ).p16(),
           ),
         ),
       ),

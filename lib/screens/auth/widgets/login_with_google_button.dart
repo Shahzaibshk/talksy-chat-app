@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:talksy/providers/auth_provider.dart';
 
 import '../../../utils/utils.dart';
 import '../../../widgets/primary_image_button.dart';
@@ -12,7 +13,9 @@ class LoginWithGoogleButton extends ConsumerWidget {
     return PrimaryImageButton(
       isoutline: true,
       color: Colors.white,
-      ontap: () async {},
+      ontap: () async {
+        await ref.read(authProvider.notifier).signInWithGoogle();
+      },
       text: 'Continue with google',
       image: Images.googleIcon,
     );

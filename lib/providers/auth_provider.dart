@@ -1,5 +1,5 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:talksy/models/app_user.dart';
+import 'package:talksy/models/app_user/app_user.dart';
 import 'package:talksy/providers/core/alert_provider.dart';
 import 'package:talksy/providers/core/shared_preferences_provider.dart';
 import 'package:talksy/providers/router_provider.dart';

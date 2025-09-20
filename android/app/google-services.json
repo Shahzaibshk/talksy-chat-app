@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "32274271048",
+    "project_id": "talksy-3f799",
+    "storage_bucket": "talksy-3f799.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:32274271048:android:fb2b2a7b719fcf5ded417d",
+        "android_client_info": {
+          "package_name": "com.example.talksy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "32274271048-blhdd7q0d4qsj8hainpjv7ldvk1lmubt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuZyi0PxVKQd7dvdG8LTgqwwv1e9BWVLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "32274271048-blhdd7q0d4qsj8hainpjv7ldvk1lmubt.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "32274271048-tuvaerjqj8hgasqhvqn144qnn23fkfpm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.talksy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

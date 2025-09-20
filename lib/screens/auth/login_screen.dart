@@ -359,105 +359,99 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           key: formKey,
           autovalidateMode: AutovalidateMode.onUnfocus,
           child: SingleChildScrollView(
-            child:
-                Column(
+            child: Column(
+              children: [
+                // Rive header (bounded)
+                if (_mainArtBoard != null)
+                  SizedBox(
+                    height: 0.24.sh(
+                      context,
+                    ), // your extension for screen height
+                    child: Rive(
+                      artboard: _mainArtBoard!,
+                      fit: BoxFit.contain,
+                      alignment: Alignment.center,
+                    ),
+                  )
+                else
+                  SlideTransition(
+                    position: offsetAnim,
+                    child: Image.asset(
+                      'assets/images/chat_icon.png',
+                      width: 180,
+                      height: 180,
+                    ),
+                  ),
+
+                24.heightBox,
+
+                PrimaryTextField(
+                  controller: _emailController,
+                  focusNode: _emailFocus,
+                  title: 'Email',
+                  hintText: 'Enter your email',
+                  validator: Validators.emailValidator,
+                  onChanged: _onEmailChanged,
+                ),
+
+                PrimaryTextField(
+                  controller: _passwordController,
+                  focusNode: _passwordFocus,
+                  obscureText: hidePassword.value,
+                  title: 'Password',
+                  hintText: 'Enter your password',
+                  validator: Validators.passwordValidator,
+                  onChanged: _onPasswordChanged,
+                  // If your field supports a trailing icon, you can toggle here:
+                  // suffixIcon: IconButton(
+                  //   icon: Icon(hidePassword.value ? Icons.visibility : Icons.visibility_off),
+                  //   onPressed: () => hidePassword.value = !hidePassword.value,
+                  // ),
+                ),
+
+                12.heightBox,
+
+                PrimaryButton(
+                  text: 'Log In',
+                  onTap: () => _onLogin(formKey, isLoading, context),
+                  isLoading: isLoading.value,
+                ),
+
+                24.heightBox,
+
+                RichText(
+                  text: TextSpan(
+                    style: AppTextstyle.smRegular.copyWith(color: Colors.black),
+                    children: [
+                      const TextSpan(text: 'Do not have an account? '),
+                      TextSpan(
+                        text: 'Sign Up',
+                        style: AppTextstyle.smMedium.copyWith(
+                          color: AppColors.primary,
+                        ),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () =>
+                              context.pushNamed(SignUpScreen.routeName),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Rive header (bounded)
-                    if (_mainArtBoard != null)
-                      SizedBox(
-                        height: 0.28.sh(
-                          context,
-                        ), // your extension for screen height
-                        child: Rive(
-                          artboard: _mainArtBoard!,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.center,
-                        ),
-                      )
-                    else
-                      SlideTransition(
-                        position: offsetAnim,
-                        child: Image.asset(
-                          'assets/images/chat_icon.png',
-                          width: 180,
-                          height: 180,
-                        ),
-                      ),
-
-                    24.heightBox,
-
-                    PrimaryTextField(
-                      controller: _emailController,
-                      focusNode: _emailFocus,
-                      title: 'Email',
-                      hintText: 'Enter your email',
-                      validator: Validators.emailValidator,
-                      onChanged: _onEmailChanged,
-                    ),
-
-                    PrimaryTextField(
-                      controller: _passwordController,
-                      focusNode: _passwordFocus,
-                      obscureText: hidePassword.value,
-                      title: 'Password',
-                      hintText: 'Enter your password',
-                      validator: Validators.passwordValidator,
-                      onChanged: _onPasswordChanged,
-                      // If your field supports a trailing icon, you can toggle here:
-                      // suffixIcon: IconButton(
-                      //   icon: Icon(hidePassword.value ? Icons.visibility : Icons.visibility_off),
-                      //   onPressed: () => hidePassword.value = !hidePassword.value,
-                      // ),
-                    ),
-
-                    12.heightBox,
-
-                    PrimaryButton(
-                      text: 'Log In',
-                      onTap: () => _onLogin(formKey, isLoading, context),
-                      isLoading: isLoading.value,
-                    ),
-
-                    24.heightBox,
-
-                    RichText(
-                      text: TextSpan(
-                        style: AppTextstyle.smRegular.copyWith(
-                          color: Colors.black,
-                        ),
-                        children: [
-                          const TextSpan(text: 'Do not have an account? '),
-                          TextSpan(
-                            text: 'Sign Up',
-                            style: AppTextstyle.smMedium.copyWith(
-                              color: AppColors.primary,
-                            ),
-                            recognizer:
-                                TapGestureRecognizer()
-                                  ..onTap =
-                                      () => context.pushNamed(
-                                        SignUpScreen.routeName,
-                                      ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Divider(color: context.adaptive12).expand(),
-                        Text('  Or  ', style: AppTextstyle.xsRegular),
-                        Divider(color: context.adaptive12).expand(),
-                      ],
-                    ),
-
-                    24.heightBox,
-                    const LoginWithGoogleButton(),
-                    12.heightBox,
-                    const LoginWithAppleButton(),
+                    Divider(color: context.adaptive12).expand(),
+                    Text('  Or  ', style: AppTextstyle.xsRegular),
+                    Divider(color: context.adaptive12).expand(),
                   ],
-                ).p16(),
+                ),
+
+                24.heightBox,
+                const LoginWithGoogleButton(),
+                12.heightBox,
+                const LoginWithAppleButton(),
+              ],
+            ).p16(),
           ),
         ),
       ),
